@@ -8,11 +8,13 @@
   opt-in-out-worksheet.tex   LuaLaTeX の原稿（preamble.tex を読み込む。PDF は make で組む）
   opt-in-out-worksheet.md    Markdown 版（テキストエディタなどで記入する用）
   opt-in-out-worksheet.docx  Word 版（Word に直接入力する用）
+  opt-in-out-worksheet-answers.{tex,md,docx}   模範解答・記入例版（教員用）。解答は ANSWERS と ESSAY
 
 原稿はこのファイルの DOC（ブロックの並び）。内容を直すときは DOC だけを直して実行する。
 
-  uv run build.py            3形式すべて
-  uv run build.py tex md     指定した形式だけ
+  uv run build.py                 両方の版を3形式すべて
+  uv run build.py tex md          指定した形式だけ
+  uv run build.py answers         模範解答・記入例版だけ（記入用だけなら sheet）
 
 文字列の中では **太字** と改行（\\n、表のセル内だけ）が使える。
 表のセルを空文字列にすると記入欄になる。
@@ -27,6 +29,20 @@ TITLE = "オプトインとオプトアウト　ワークシートと最終課�
 SUBTITLE = "実例で学ぶ　→　分析の型を身につける　→　自分の経験を分析する"
 FOOTER = "オプトインとオプトアウト　ワークシートと最終課題"
 AUTHOR = "河合 勝彦"
+ANS = False          # True のあいだは模範解答・記入例版を書き出す（main が切り替える）
+ANS_SUBTITLE = "教員用　模範解答・記入例"
+ANS_MARK = "（模範解答・記入例）"
+ANS_NOTE = ("色のついた文字が解答・記入例である。ワーク1とワーク2は答えが一つに決まる。"
+            "ワーク4〜6と最終課題（下書きメモ、エッセイ）は一例であり、理由が通っていれば別の答えもありうる。"
+            "エッセイの記入例は、架空の学生の経験として書いたものである。")
+
+
+class Ans(str):
+    """解答・記入例として入れた文字列（各形式で色や書体を変える）。"""
+
+
+def out_name():
+    return NAME + ("-answers" if ANS else "")
 
 STEPS_Q = [
     ("1　構造", "設計者は誰か。本人が何もしないとどうなるか。オプトインとオプトアウトのどちらか"),
@@ -173,6 +189,7 @@ DOC = [
     ("table", {
         "cols": [("c", 7), ("X", 1.5), "X", ("c", 24)],
         "head": ["", "場面", "何もしないとどうなるか", "方式\n（イン／アウト）"],
+        "id": "w1",
         "ht": 10,
         "rows": [
             ["1", "アプリを入れた直後に通知の許可を求める画面が出る。「許可」を押すまで通知は来ない", "", ""],
@@ -193,6 +210,7 @@ DOC = [
     ("table", {
         "cols": [("c", 16), 30, "X", ("c", 27), ("c", 27)],
         "head": ["人", "本当の望み", "動くか", "オプトインでは\n（○×）", "オプトアウトでは\n（○×）"],
+        "id": "w2",
         "ht": 7.5,
         "md": "table",
         "rows": [
@@ -206,6 +224,7 @@ DOC = [
     ("table", {
         "cols": ["X", "X", "X", "X"],
         "head": ["オプトインで参加している人数", "オプトアウトで参加している人数", "その差", "動かない人の数"],
+        "id": "w2n",
         "ht": 8,
         "md": "table",
         "rows": [["", "", "", ""]],
@@ -248,6 +267,7 @@ DOC = [
     ("table", {
         "cols": [30, ("X", 0.8), ("X", 1.7)],
         "head": ["ステップ", "問い", "あなたの分析"],
+        "id": "w4",
         "ht": 38,
         "rows": [[s, q, ""] for s, q in STEPS_Q],
     }),
@@ -262,6 +282,7 @@ DOC = [
     ("table", {
         "cols": [44, ("c", 30), "X"],
         "head": ["決めること", "方式", "そうする理由（誰の利益に合うか、望みは人によってどれくらい違うか）"],
+        "id": "w6",
         "ht": 26,
         "rows": [
             ["サークルの連絡用グループ（SNSやメーリングリスト）への登録", "", ""],
@@ -331,6 +352,7 @@ DOC = [
     ("instr", "エッセイの本文ではなく、材料を整理するためのメモである。短い言葉でよい。"),
     ("table", {
         "cols": [50, "X"],
+        "id": "memo",
         "head": None,
         "labelcol": True,
         "ht": 13,
@@ -360,7 +382,143 @@ DOC = [
     ]),
     ("fill", "エッセイの題名"),
     ("instr", "本文は、Word 版と Markdown 版ではこの下に続けて書く。印刷した PDF 版を使う場合は、別の用紙に書く。"),
+    ("essay",),
 ]
+
+# ------------------------------------------------------------
+# 模範解答・記入例（模範解答・記入例版だけに入る）
+#   表は id ごとに、記入欄（空のセル）に入れる文字列を行ごとに並べる。
+#   記入欄（box・twobox・fill）は、欄内の見出しをキーにする。
+# ------------------------------------------------------------
+ANSWERS = {
+    "w1": [
+        ["通知は届かない", "イン"],
+        ["投稿が、誰にでも見える状態のままになる", "アウト"],
+        ["メールマガジンが届くようになる", "アウト"],
+        ["意思表示をしていない状態のままになる（提供の意思を示したことにならない）", "イン"],
+        ["月額の料金が請求され、契約が続く", "アウト"],
+        ["広告用のCookieは保存されない", "イン"],
+        ["年金に加入したままになる", "アウト"],
+        ["入力した内容が、モデルの改善に使われ続ける", "アウト"],
+    ],
+    "w2": [["○", "○"], ["×", "○"], ["×", "○"], ["×", "×"], ["×", "○"]],
+    "w2n": [["1人（Aさん）", "4人（A・B・C・Eさん）", "3人", "3人（B・C・Eさん）"]],
+    "参加人数の差と、動かない人の数を比べて気づくこと":
+        "差の3人は、動かない3人（B・C・Eさん）とちょうど同じである。動く人（A・Dさん）は、どちらの方式でも自分の望みどおりになるので、"
+        "差を生まない。初期設定の効果の大きさは、動かない人の数で決まる。",
+    "取りこぼし（参加したいのに不参加）は、どの方式の、誰か":
+        "オプトインの、BさんとEさん。参加したいのに、手続きが面倒（B）、または選べることに気づかない（E）ために、不参加のままになる。",
+    "不本意な参加（参加したくないのに参加）は、どの方式の、誰か":
+        "オプトアウトの、Cさん。参加したくないのに、手続きが面倒で、参加したままになる。",
+    "w4": [
+        ["設計者は大学。何もしないと、緊急連絡のメールを受け取り続ける。初期状態が「参加」のオプトアウト方式である。"],
+        ["手間：停止はリンクから1回の操作ででき、小さい。不注意：ガイダンスと登録完了のメールで知らせているが、聞き逃す人や読まない人はいる。"
+         "現状維持：大学が決めた設定なので、そのままでよいと受け取る人が多い。"
+         "ただし、もともと受け取りたい人が多いので、動かない人の大半は、望みどおりの状態にある。"],
+        ["学生は、手続きなしで災害時や休講の連絡を受け取れる。大学は、全員に連絡が届くので、安否を確認しやすい。"
+         "損をするのは、受け取りたくないのに停止していない少数の人（不本意な参加）だが、メールが届くだけなので負担は小さい。"
+         "オプトインにすると、登録し忘れた人に緊急時の連絡が届かない（取りこぼし）。こちらの損失のほうが大きい。"],
+        ["①○：緊急連絡は、ほとんどの学生にとって必要である。②○：停止は1回の操作ででき、再登録もできる。"
+         "③○：ガイダンスと登録完了のメールで、登録されていることと止め方を知らせている。判定：望ましいナッジである。"
+         "改善：毎回のメールの末尾にも止め方を書く。緊急連絡以外（イベントの案内など）には使わず、使うなら別にオプトインで同意をとる。"],
+    ],
+    "二つの設計に共通していること":
+        "どちらも初期状態が「参加」で、何もしない人は参加したままになる。設計者が初期設定の向きを決めている。"
+        "多くの人は初期設定から動かないので、初期設定が結果を大きく左右する。",
+    "評価が分かれる理由（三つの問いのどれが、どう違うか）":
+        "①動画配信は、お試しだけのつもりの人には不利益で、得をするのは主に事業者である。大学のメールは、ほとんどの学生の利益に合う。"
+        "②動画配信は解約の入口が深い。大学のメールは1回の操作で止められる。"
+        "③動画配信は更新日の知らせが目立たない。大学のメールは、登録の事実と止め方を知らせている。"
+        "同じオプトアウトでも、三つの問いの答えが逆なので、評価も逆になる。",
+    "w6": [
+        ["オプトアウト", "入会した人のほとんどは、活動の連絡を必要としている。全員を登録しておけば、登録し忘れて連絡が届かない取りこぼしを防げる。"
+                         "登録することは入会のときに伝え、抜け方も知らせる。"],
+        ["オプトイン\n（または能動的選択）", "顔の写った写真を公開されたくない人は少なくなく、望みは人によって大きく違う。"
+                                               "いったん公開されると取り消しにくいので、不本意な掲載の損失が大きい。"
+                                               "入会届に「載せてよい／載せないでほしい」の欄を設けて全員に選んでもらえば（能動的選択）、選ぶ手間も小さい。"],
+    ],
+    "あとで気が変わった人が、同じ手間で戻せて、そのことに気づけるようにする工夫":
+        "連絡用グループは、いつでも自分で退会できることと、その方法を、登録したときの最初のメッセージで知らせる。"
+        "写真は、掲載したあとでも担当者に伝えればすぐに削除すると決めておき、入会のときと撮影のたびに知らせる。"
+        "意思を変えたいときの連絡先を、一つに決めておく。",
+    "memo": [
+        ["大学に入学した春。スマートフォンにメッセージアプリを登録し直したとき。連絡先を使った「友だちの自動追加」をどうするか"],
+        ["最初からオン。何もしないと、電話帳の連絡先の相手と自動でつながり、相手にも自分が表示される"],
+        ["読まずに「次へ」を押した。数日後、アルバイト先の店長に「友だちに表示された」と言われて気づいた。オフにしたのは、さらに1週間後"],
+        ["オプトアウト。何もしないと、つながる状態（参加）になるから"],
+        ["不注意（選ぶ場面だと思わなかった）。初期設定を「おすすめ」と受け取った。先延ばし（気づいたあとも1週間そのまま）"],
+        ["得：友人とすぐつながれる多数の利用者、つながりが増える事業者。損：知らせたくない相手が電話帳にいる人（不本意な参加）"],
+        ["①△ 便利な人は多いが、望みは人によって違う。②△ 設定は戻せるが、表示された事実は取り消せない。③× 誰に何が見えるかの説明がない"],
+        ["オプトインなら店長には表示されなかったが、友人の追加が手間。説明つきで選ばせる能動的選択が、いちばん合う"],
+        ["「最初からオン」はおすすめではなく、設計者の選択。登録の直後に、公開・共有・通知の設定を確かめる。取り消せないものを先に"],
+        ["望みが分かれ、取り消しにくいことは、初期設定で決めない。何が起きるかを具体的に書いて、本人に選んでもらう"],
+    ],
+    "エッセイの題名": "「友だちの自動追加」はなぜオンのままだったのか：メッセージアプリの初期設定を分析する",
+}
+
+ESSAY = [
+    "大学に入学した春、新しいスマートフォンに、あるメッセージアプリを登録し直した。"
+    "登録の途中で、電話帳の連絡先を使って友だちを自動で追加する設定と、相手からの追加を許可する設定が表示された。"
+    "どちらも最初からオンになっていた。私は早く使いはじめたかったので、内容を読まずに「次へ」を押した。"
+    "数日後、アルバイト先の店長から「友だちに表示されたよ」と言われて、はじめてこの設定に気づいた。"
+    "電話帳には、連絡用に登録した店長や、中学時代の知人の番号が入っていた。"
+    "私のアカウントは、その全員に、プロフィール写真つきで表示されていたことになる。"
+    "設定をオフにしたのは、それからさらに1週間ほどあとだった。",
+
+    "この設定は、何もしなければ連絡先の相手とつながる状態になるので、オプトアウト方式である。"
+    "私が動かなかった理由は三つある。第一は不注意である。設定は登録の流れの一画面として現れ、私はそれを選択の場面だと意識しなかった。"
+    "第二は、初期設定を「おすすめ」と受け取ったことである。最初からオンなら、それが普通の使い方なのだろうと考えた。"
+    "第三は先延ばしである。店長に言われて気づいたあとも、設定の場所を探すのが面倒で、「あとで直そう」と思ったまま1週間が過ぎた。",
+
+    "初期設定のままの人が多いと、得をするのは、まず利用者の多数である。友人とすぐにつながれるからである。"
+    "事業者も、利用者どうしのつながりが増えるほどサービスの価値が上がるので、得をする。"
+    "損をするのは、電話帳に入ってはいるが、アカウントを知らせたくない相手がいる人である。これは不本意な参加にあたる。",
+
+    "三つの問いで評価する。①多くの利用者の利益に合っているかは、△である。"
+    "便利だと感じる人は多いが、望みは人によって大きく違い、望まない人の損失は小さくない。"
+    "②同じ手間で戻せるかも、△である。設定そのものは数回の操作でオフにできるが、すでに相手に表示された事実は、あとから取り消せない。"
+    "③気づけるかは、×である。誰に何が見えるようになるのかが、登録の画面では具体的に説明されていなかった。"
+    "以上から、この設計は、悪意のあるダークパターンとまでは言えないが、良いナッジの条件も満たしていないと判断する。",
+
+    "もしオプトイン方式だったら、私はオンにせず、店長に表示されることはなかった。その代わり、友人を一人ずつ追加する手間がかかった。"
+    "もし「連絡先から友だちを自動で追加しますか」と説明つきで必ず選ばせる能動的選択だったら、選ぶ手間は1回のタップですむ。"
+    "望みのばらつきが大きく、選ぶ手間が小さいこの場面には、能動的選択が最も合っていると考える。",
+
+    "この経験から、二つの教訓を得た。利用者としては、「最初からオン」はおすすめではなく設計者の選択だと考え、"
+    "登録した直後に、公開、共有、通知の設定を自分で確かめる。とくに、あとから取り消せないものを先に確かめる。"
+    "設計者としては、望みが人によって分かれ、取り消しにくい事柄を、初期設定で決めてしまわない。"
+    "サークルの名簿や写真の扱いを決めるときには、何が起きるのかを具体的に書いたうえで、本人に選んでもらうようにしたい。",
+]
+ESSAY_END = "参考にした資料：授業の配布資料（このワークシート）。生成AIの利用：なし。"
+
+
+def essay_note():
+    return "本文 %d字（題名と、末尾の記録を除く）" % sum(len(p) for p in ESSAY)
+
+
+def ans(key):
+    return Ans(ANSWERS[key]) if ANS else None
+
+
+def rows_of(t):
+    """表の行。模範解答・記入例版では、空のセルに解答を入れる。"""
+    a = ANSWERS.get(t.get("id")) if ANS else None
+    if not a:
+        return t["rows"]
+    out = []
+    for r, ar in zip(t["rows"], a):
+        it = iter(ar)
+        out.append([Ans(next(it)) if c == "" else c for c in r])
+    return out
+
+
+def ht_of(t):
+    """行の高さ。解答が入っている表は、書くための余白をとらない。"""
+    return None if ANS and t.get("id") in ANSWERS else t.get("ht")
+
+
+def is_input(c):
+    return c == "" or isinstance(c, Ans)
 
 
 # ------------------------------------------------------------
@@ -397,6 +555,10 @@ def tx(s):
     return s.replace("\n", r"\newline ")
 
 
+def txa(s):
+    return "{\\ansfont %s}" % tx(s) if isinstance(s, Ans) else tx(s)
+
+
 def tex_items(items, env="noteitems"):
     return "\\begin{%s}\n%s\\end{%s}" % (env, "".join("  \\item %s\n" % tx(i) for i in items), env)
 
@@ -416,16 +578,16 @@ def tex_colspec(cols):
 
 
 def tex_table(t):
-    head, rows = t.get("head"), t["rows"]
+    head, rows = t.get("head"), rows_of(t)
     spec = "colspec={%s}" % tex_colspec(t["cols"])
-    if t.get("ht"):
-        spec += ",row{%s-Z}={ht=%smm}" % (2 if head else 1, t["ht"])
+    if ht_of(t):
+        spec += ",row{%s-Z}={ht=%smm}" % (2 if head else 1, ht_of(t))
     env = "wstabh" if head else "wstab"
     L = ["\\begin{%s}{%s}" % (env, spec)]
     if head:
         L.append("  " + " & ".join(tx(h) for h in head) + r" \\")
     for r in rows:
-        cells = [tx(c) for c in r]
+        cells = [txa(c) for c in r]
         if t.get("labelcol"):
             cells[0] = r"\hc{%s}" % cells[0]
         L.append("  " + " & ".join(cells) + r" \\")
@@ -436,9 +598,14 @@ def tex_table(t):
 def to_tex():
     L = ["% このファイルは build.py が書き出す。直すときは build.py の DOC を直すこと。",
          "\\input{preamble}",
-         "\\hypersetup{pdftitle={%s},pdfauthor={%s}}" % (plain(TITLE), AUTHOR),
-         "\\begin{document}",
-         "\\wstitle{%s}{%s}" % (tx(SUBTITLE), tx(TITLE))]
+         "\\hypersetup{pdftitle={%s},pdfauthor={%s}}" % (plain(TITLE) + (ANS_MARK if ANS else ""), AUTHOR),
+         "\\begin{document}"]
+    if ANS:
+        L.insert(2, "\\renewcommand\\wsfooter{%s%s}" % (tx(FOOTER), ANS_MARK))
+        L += ["\\wstitle{%s}{%s}" % (ANS_SUBTITLE, tx(TITLE)),
+              "\\begin{caution}{この版について}\n%s\n\\end{caution}" % tx(ANS_NOTE)]
+    else:
+        L.append("\\wstitle{%s}{%s}" % (tx(SUBTITLE), tx(TITLE)))
     for b in DOC:
         k = b[0]
         if k == "part":
@@ -463,12 +630,22 @@ def to_tex():
             L.append("\\end{wstab}\\par\\vspace{2mm}")
         elif k == "table":
             L.append(tex_table(b[1]))
+        elif k == "box" and ANS:
+            L.append("\\ansbox{%s}{%s}" % (tx(b[1]), tx(ans(b[1]))))
+        elif k == "twobox" and ANS:
+            L.append("\\twoansboxes{%s}{%s}{%s}{%s}" % (tx(b[1]), tx(ans(b[1])), tx(b[2]), tx(ans(b[2]))))
         elif k == "box":
             L.append("\\answerbox[%s]{%smm}" % (tx(b[1]), b[2]))
         elif k == "twobox":
             L.append("\\twoboxes{%s}{%s}{%smm}" % (tx(b[1]), tx(b[2]), b[3]))
         elif k == "fill":
-            L.append("\\fillin{%s}" % tx(b[1]))
+            a = "\\quad " + txa(ans(b[1])) if ANS and b[1] in ANSWERS else ""
+            L.append("\\fillin{%s%s}" % (tx(b[1]), a))
+        elif k == "essay":
+            if ANS:
+                L.append("\\work[150mm]{記入例}{エッセイの本文}")
+                L.append("\\begin{essaybox}\n%s\n\n{\\footnotesize %s\\par\\color{inktwo}%s}\n\\end{essaybox}"
+                         % ("\n\n".join(tx(p) for p in ESSAY), tx(ESSAY_END), tx(essay_note())))
         elif k == "checks":
             L.append(tex_items(b[1], "checks"))
         elif k == "caution":
@@ -476,7 +653,7 @@ def to_tex():
         else:
             raise ValueError(k)
     L.append("\\end{document}")
-    (HERE / (NAME + ".tex")).write_text("\n".join(L) + "\n", encoding="utf-8")
+    (HERE / (out_name() + ".tex")).write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
 # ------------------------------------------------------------
@@ -488,25 +665,25 @@ def md_cell(s):
 
 
 def md_table(t):
-    head, rows, L = t.get("head"), t["rows"], []
-    has_blank = any(c == "" for r in rows for c in r)
+    head, rows, L = t.get("head"), rows_of(t), []
+    has_blank = any(is_input(c) for r in rows for c in r)
     if head and (not has_blank or t.get("md") == "table"):
         L.append("| " + " | ".join(md_cell(h) or "　" for h in head) + " |")
         L.append("|" + "---|" * len(head))
         L += ["| " + " | ".join(md_cell(c) for c in r) + " |" for r in rows]
         return L
     for r in rows:
-        labels = [md_cell(c) for c in r if c != ""]
-        inputs = [md_cell(head[i]) if head else "" for i, c in enumerate(r) if c == ""]
+        labels = [md_cell(c) for c in r if not is_input(c)]
+        inputs = [(md_cell(head[i]) if head else "", md_cell(c)) for i, c in enumerate(r) if is_input(c)]
         if not inputs:                       # 記入欄のない行：見出しと説明
             L.append("- **%s**：%s" % (labels[0], "　".join(labels[1:])))
         elif len(inputs) == 1 and len(labels) <= 1:
-            L.append("- **%s**：" % (labels[0] if labels else inputs[0]))
+            L.append("- **%s**：%s" % (labels[0] if labels else inputs[0][0], inputs[0][1]))
         else:
             first = labels[0] + ". " if labels and labels[0].isdigit() else "- "
             rest = labels[1:] if first != "- " else labels
             L.append("%s**%s**" % (first, "　".join(rest)))
-            L += ["%s- %s：" % (" " * len(first), i) for i in inputs]
+            L += ["%s- %s：%s" % (" " * len(first), i, v) for i, v in inputs]
     return L
 
 
@@ -514,6 +691,10 @@ def to_md():
     L = ["# " + TITLE, "", SUBTITLE, "", "- 学籍番号：", "- 氏名：", "",
          "> 記入のしかた：「：」の後ろに書く（長い答えは次の行から書いてよい）。チェック項目は `- [ ]` を `- [x]` にする。"
          "表は `|` と `|` の間に書く。内容は PDF 版（[%s.pdf](%s.pdf)）・Word 版（[%s.docx](%s.docx)）と同じ。" % ((NAME,) * 4), ""]
+    if ANS:
+        L = ["# %s%s" % (TITLE, ANS_MARK), "", ANS_SUBTITLE, "",
+             "> **この版について**", "> " + ANS_NOTE.replace("色のついた文字が", "記入欄に入っている文字が"),
+             "> 内容は PDF 版（[%s.pdf](%s.pdf)）・Word 版（[%s.docx](%s.docx)）と同じ。" % ((out_name(),) * 4), ""]
 
     def add(*lines):
         L.extend(lines)
@@ -537,19 +718,27 @@ def to_md():
             add("### " + b[1], "", *["- **%s**：%s" % (lab, text) for lab, text in b[2]])
         elif k == "table":
             add(*md_table(b[1]))
+        elif k == "box" and ANS:
+            add("**%s**：" % b[1], "", ans(b[1]))
+        elif k == "twobox" and ANS:
+            add("**%s**：" % b[1], "", ans(b[1]), "", "**%s**：" % b[2], "", ans(b[2]))
         elif k == "box":
             add("**%s**：" % b[1], "")
         elif k == "twobox":
             add("**%s**：" % b[1], "", "", "**%s**：" % b[2], "")
         elif k == "fill":
-            add("**%s**：" % b[1])
+            add("**%s**：%s" % (b[1], ans(b[1]) if ANS and b[1] in ANSWERS else ""))
         elif k == "checks":
             add(*["- [ ] " + i for i in b[1]])
         elif k == "caution":
             add("> **注意：%s**" % b[1], *["> - " + i for i in b[2]])
     add("**本文**：", "")
+    if ANS:
+        for para in ESSAY:
+            add(para)
+        add(ESSAY_END, "", "（%s）" % essay_note())
     text = re.sub(r"\n{4,}", "\n\n\n", "\n".join(L)).rstrip() + "\n"
-    (HERE / (NAME + ".md")).write_text(text, encoding="utf-8")
+    (HERE / (out_name() + ".md")).write_text(text, encoding="utf-8")
 
 
 # ------------------------------------------------------------
@@ -558,6 +747,7 @@ def to_md():
 MINCHO, GOTHIC = "游明朝", "游ゴシック"
 INK, INK2, INK3, RULE = "1D2330", "4A5261", "757D8A", "B9BEB4"
 BAD, BADTINT = "B3261E", "F9DEDA"
+ANSC = "B3261E"      # 解答・記入例の文字色
 COLORS = {1: ("2747C9", "DCE2F9"), 2: ("D68A17", "F6E4C3"), 3: ("1F7A6B", "D5ECE7")}
 TW = 170.0  # 本文幅（mm）
 
@@ -572,7 +762,7 @@ def to_docx():
     from docx.shared import Mm, Pt, RGBColor
 
     ctx = {"phase": COLORS[1][0], "tint": COLORS[1][1]}
-    G = {"gothic": True}
+    AST = {"gothic": True, "size": 9, "color": ANSC}
 
     def font(r, st):
         name = GOTHIC if st.get("gothic") else MINCHO
@@ -717,7 +907,7 @@ def to_docx():
             r._r.getparent().remove(r._r)
         p.paragraph_format.tab_stops.add_tab_stop(Mm(TW), WD_TAB_ALIGNMENT.RIGHT)
         st = {"gothic": True, "size": 7, "color": INK3}
-        font(p.add_run(FOOTER + "\t" + right + "　"), st)
+        font(p.add_run(foot_left + "\t" + right + "　"), st)
         r = p.add_run()
         font(r, st)
         for tag, val in (("w:fldChar", "begin"), ("w:instrText", "PAGE"), ("w:fldChar", "end")):
@@ -733,7 +923,7 @@ def to_docx():
             (cpar if cell else para)(c, mark + it, st, indent=4, after=0 if cell else 2)
 
     def table(t):
-        cols, head, rows = t["cols"], t.get("head"), t["rows"]
+        cols, head, rows = t["cols"], t.get("head"), rows_of(t)
         widths = col_widths(cols, TW)
         tb = new_table(widths, nrows=len(rows) + (1 if head else 0))
         hst = {"gothic": True, "bold": True, "size": 8}
@@ -747,9 +937,9 @@ def to_docx():
                 lab = t.get("labelcol") and ci == 0
                 if lab:
                     shade(cell, ctx["tint"])
-                cpar(cell, text, hst if lab else {"size": 9},
+                cpar(cell, text, hst if lab else (AST if isinstance(text, Ans) else {"size": 9}),
                      align=WD_ALIGN_PARAGRAPH.CENTER if centered(cols[ci]) else None)
-            height(row, t.get("ht"))
+            height(row, ht_of(t))
         keep_together(tb)
         spacer(doc, 4)
 
@@ -776,17 +966,24 @@ def to_docx():
     normal.paragraph_format.line_spacing = 1.0
     for p in doc.element.body.findall(qn("w:p")):
         doc.element.body.remove(p)
+    foot_left = FOOTER + (ANS_MARK if ANS else "")
     footer(s, "はじめに")
 
     # --- 表題と氏名欄 ---
     cell = box(fill=INK, line=(INK, 4))
     margins(cell, 2.5, 2.5, 4, 4)
-    cpar(cell, SUBTITLE, {"gothic": True, "size": 9, "color": "FFFFFF"})
+    cpar(cell, ANS_SUBTITLE if ANS else SUBTITLE, {"gothic": True, "size": 9, "color": "FFFFFF"})
     cpar(cell, TITLE, {"gothic": True, "bold": True, "size": 18, "color": "FFFFFF"})
     p = para(doc, before=4, after=4)
     for i, (lab, right) in enumerate((("学籍番号", 55), ("氏名", 120))):
         p.paragraph_format.tab_stops.add_tab_stop(Mm(right), WD_TAB_ALIGNMENT.LEFT, WD_TAB_LEADER.LINES)
         font(p.add_run(("　" if i else "") + lab + "\t"), {"gothic": True, "size": 9, "color": INK2})
+
+    if ANS:
+        cell = box(fill=BADTINT, line=(BADTINT, 4))
+        cpar(cell, "この版について", {"gothic": True, "bold": True, "size": 8, "color": BAD})
+        cpar(cell, ANS_NOTE, {"size": 8})
+        spacer(doc, 4)
 
     # --- 本文 ---
     for b in DOC:
@@ -836,23 +1033,29 @@ def to_docx():
         elif k == "table":
             table(b[1])
         elif k == "box":
-            cell = box(h=b[2])
+            cell = box(h=None if ANS else b[2])
             cpar(cell, b[1], label_st())
+            if ANS:
+                cpar(cell, ans(b[1]), AST)
             spacer(doc)
         elif k == "twobox":
             gap = 3.0
             w = (TW - gap) / 2
             tb = new_table([w, gap, w], borders=None)
-            height(tb.rows[0], b[3])
+            height(tb.rows[0], None if ANS else b[3])
             for ci, lab in ((0, b[1]), (2, b[2])):
                 cell = tb.cell(0, ci)
                 cell_borders(cell, (RULE, 4))
                 cell.vertical_alignment = VA.TOP
                 margins(cell, 1.5, 1.5, 3, 3)
                 cpar(cell, lab, label_st())
+                if ANS:
+                    cpar(cell, ans(lab), AST)
             spacer(doc)
         elif k == "fill":
             p = para(doc, b[1], {"gothic": True, "size": 9}, before=2, after=6, keep=True)
+            if ANS and b[1] in ANSWERS:
+                font(p.add_run("　" + ANSWERS[b[1]]), AST)
             p.paragraph_format.tab_stops.add_tab_stop(Mm(TW - 0.5), WD_TAB_ALIGNMENT.LEFT, WD_TAB_LEADER.LINES)
             font(p.add_run("\t"), {"size": 9, "color": INK3})
         elif k == "checks":
@@ -863,7 +1066,13 @@ def to_docx():
             bullets(cell, b[2], {"size": 8}, cell=True)
             spacer(doc, 4)
     para(doc, "本文", {"gothic": True, "bold": True, "size": 9}, before=4, after=3)
-    para(doc, "", {"size": 10.5})
+    if ANS:
+        for t in ESSAY:
+            para(doc, "　" + t, {"size": 10, "color": ANSC}, after=3)
+        para(doc, ESSAY_END, {"size": 8, "color": ANSC}, before=3)
+        para(doc, essay_note(), {"size": 8, "color": INK2})
+    else:
+        para(doc, "", {"size": 10.5})
 
     # --- 後始末：子要素を OOXML のスキーマの順に並べる ---
     order = {
@@ -892,16 +1101,22 @@ def to_docx():
     zoom = doc.settings.element.find(qn("w:zoom"))
     if zoom is not None:
         zoom.set(qn("w:percent"), "100")
-    doc.core_properties.title = plain(TITLE)
+    doc.core_properties.title = plain(TITLE) + (ANS_MARK if ANS else "")
     doc.core_properties.author = AUTHOR
-    doc.save(HERE / (NAME + ".docx"))
+    doc.save(HERE / (out_name() + ".docx"))
 
 
 def main():
-    which = sys.argv[1:] or ["tex", "md", "docx"]
-    for w in which:
-        {"tex": to_tex, "md": to_md, "docx": to_docx}[w]()
-        print("%s.%s" % (NAME, w))
+    """引数：形式（tex md docx）と版（sheet＝記入用、answers＝模範解答・記入例）。省略するとすべて。"""
+    global ANS
+    args = sys.argv[1:]
+    kinds = [a for a in args if a in ("tex", "md", "docx")] or ["tex", "md", "docx"]
+    editions = [a for a in args if a in ("sheet", "answers")] or ["sheet", "answers"]
+    for e in editions:
+        ANS = e == "answers"
+        for w in kinds:
+            {"tex": to_tex, "md": to_md, "docx": to_docx}[w]()
+            print("%s.%s" % (out_name(), w))
 
 
 if __name__ == "__main__":

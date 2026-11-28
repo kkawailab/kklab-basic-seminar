@@ -8,8 +8,9 @@
 | `opt-in-out-worksheet.pdf` | 印刷・PDF書き込み用（A4、9ページ） |
 | `opt-in-out-worksheet.docx` | Word 版（Word に直接入力する用） |
 | `opt-in-out-worksheet.md` | Markdown 版（テキストエディタや Teams などで記入する用） |
-| `build.py` | 原稿と、3形式を書き出すスクリプト |
-| `opt-in-out-worksheet.tex` / `preamble.tex` | PDF の原稿（`build.py` が書き出す）と、体裁の定義（LuaLaTeX） |
+| `opt-in-out-worksheet-answers.pdf` / `.docx` / `.md` | 模範解答・記入例版（教員用、PDF は10ページ）。記入欄に解答が入り、最後にエッセイの記入例がつく |
+| `build.py` | 原稿、解答、3形式を書き出すスクリプト |
+| `opt-in-out-worksheet.tex` / `opt-in-out-worksheet-answers.tex` / `preamble.tex` | PDF の原稿（`build.py` が書き出す）と、体裁の定義（LuaLaTeX） |
 | `Makefile` | ビルド |
 
 ## 構成
@@ -24,6 +25,15 @@
 （リポジトリ kklab-opt-in-out の `paper/main.pdf`）に合わせています。
 ワーク3・ワーク4・ワーク6の事例は架空です。
 
+## 模範解答・記入例版（教員用）
+
+`opt-in-out-worksheet-answers.*` は、記入用と同じ紙面の記入欄に、解答・記入例を色つきの文字で入れた版です。
+
+- ワーク1・ワーク2は、答えが一つに決まります。
+- ワーク4〜6と、最終課題の下書きメモ・エッセイは一例です。理由が通っていれば、別の答えもありえます。
+- エッセイの記入例（メッセージアプリの「友だちの自動追加」、本文1,284字）は、架空の学生の経験として書いたものです。特定のアプリの仕様を述べたものではありません。
+- 受講生に見せる場合は、最終課題の提出後にするか、エッセイの記入例と同じ題材を避けるよう伝えてください。
+
 ## 運用のヒント（教員用）
 
 - ワーク1の答え：オプトインは 1・4・6、オプトアウトは 2・3・5・7・8。
@@ -34,10 +44,11 @@
 
 ## 作り方
 
-原稿は `build.py` の `DOC`（ブロックの並び）だけです。直したら `make` で3形式を作り直します。
+原稿は `build.py` の `DOC`（ブロックの並び）、解答は同じファイルの `ANSWERS` と `ESSAY` です。直したら `make` で両方の版を3形式とも作り直します。
+記入欄を足したり見出しを変えたりしたときは、`ANSWERS` の対応する項目も直します（表は `id`、記入欄は欄内の見出しで対応づけています）。
 
 ```sh
-make          # .tex / .md / .docx を書き出し、PDF を組む
+make          # 両方の版の .tex / .md / .docx を書き出し、PDF を組む
 make gen      # .tex / .md / .docx の書き出しだけ
 make pdf      # PDF だけ
 make clean    # build/ を消す
