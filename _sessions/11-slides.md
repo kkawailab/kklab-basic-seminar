@@ -7,6 +7,9 @@ summary: 説得力のあるスライド構成とキャッチコピーをAIと共
 materials:
   - title: 提案発表のスライドテンプレート（PowerPoint、5分・5つの型）と作例
     note: 基本型、場面起点型、物語型、結論先行型、比較型の5つと、「2050年のカーディーラーの新店舗」をテーマにした作例。ファイルは、Teams のチームにある各チームのチャネルを確認すること
+  - title: 中間発表の心得（PDF、1ページ）
+    url: /materials/presentation-tips/presentation-tips.pdf
+    note: 5分間の中間発表に臨むときの心得9項目（準備、本番、質疑と発表後）と記入欄。発表前に役割分担と時間配分、自分の担当を記入し、発表後に受けた指摘と今後の課題を記入する
   - title: ワークシートの解説　動画（MP4、約7分）
     url: /materials/worksheets/slides/video/#s11
     note: ワークシートの各欄の書き方を、記入例とともにスライドとナレーションで説明する
