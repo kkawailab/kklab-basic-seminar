@@ -1,0 +1,102 @@
+% ============================================================
+% 基礎演習Ⅱ　産学連携プロジェクト　中間発表の心得
+%   5分間のグループ発表（5〜6人、全員が役割をもって話す）に臨む
+%   ときの心得と、学生自身の記入欄（役割分担と時間配分、自分の担当、
+%   発表後のふり返り）。A4・1ページ。
+%   中間発表は、今後の課題を見つけるために行う。
+%   デザインは各回ワークシート（../worksheets/preamble.tex）と共通。
+%   ビルド：make（Makefile を参照）
+% ============================================================
+\input{../worksheets/preamble}
+
+\colorlet{phase}{ptwo}
+\colorlet{phasetint}{ptwotint}
+\fancyfoot[L]{\sffamily\scriptsize\color{inkthree}基礎演習Ⅱ　2026年度後期　中間発表の心得}
+\fancyfoot[R]{}
+
+% 心得　\tip{番号}{見出し}{説明}
+\newcommand\tip[3]{%
+  {\leftskip=1.5em\noindent
+    \llap{\makebox[1.5em][l]{\sffamily\bfseries\color{phase}#1}}%
+    {\sffamily\bfseries #2}\par
+    \vspace{0.1mm}%
+    {\footnotesize\color{inktwo}#3\par}}%
+  \vspace{0.6mm}}
+
+% 記入欄の見出し　\fillsec{番号}{題}{いつ・誰が書くか}
+\newcommand\fillsec[3]{%
+  \par\vspace{1.6mm}%
+  {\sffamily\bfseries\color{phase}■ 記入欄#1}\enspace{\sffamily\bfseries #2}%
+  \enspace{\sffamily\scriptsize\color{inkthree}#3}\par\vspace{0.8mm}}
+
+\begin{document}
+\enlargethispage{10mm}% 1ページに収める（フッターまでの余白を使う）
+
+% ------------------------------------------------------------
+% 見出し
+% ------------------------------------------------------------
+\begin{tcolorbox}[enhanced,colback=phase,colframe=phase,arc=2mm,boxrule=0pt,
+    left=4mm,right=4mm,top=2.2mm,bottom=2.2mm,fontupper=\color{white}\sffamily]
+  {\small 産学連携プロジェクト　\textbar　5分間のグループ発表}\par
+  \vspace{0.6mm}{\LARGE\bfseries 中間発表の心得}
+\end{tcolorbox}
+\vspace{-1mm}
+{\sffamily\small\color{inktwo}
+学籍番号\fieldline{30mm}{}\quad 氏名\fieldline{42mm}{}\quad グループ\fieldline{28mm}{}}\par
+\vspace{1.5mm}
+
+\begin{tcolorbox}[enhanced,colback=phasetint,colframe=phasetint,arc=1.5mm,boxrule=0pt,
+    left=3mm,right=3mm,top=1.3mm,bottom=1.3mm,fontupper=\small,after skip=2mm]
+  {\sffamily\bfseries\color{phase}中間発表は、今後の課題を見つけるための場}\par
+  仕上がりを競う場ではありません。提案を人前に出して、\textbf{足りない点や伝わらない点を見つけ、最終発表までにやることを決める}ための場です。今の到達点を正直に示し、多くの指摘をもらえた発表が「よい中間発表」です。
+\end{tcolorbox}
+
+% ------------------------------------------------------------
+% 心得
+% ------------------------------------------------------------
+\begin{wstab}{colspec={Q[c,wd=13mm,m] X[l,m]},rowsep=2.2pt,
+    column{1}={bg=phasetint,font=\sffamily\footnotesize\bfseries}}
+  準備 &
+    \tip{1}{全員が話し、全員が提案の全体を説明できるようにする}
+      {担当を「自分の部分だけ」にしない。誰が質問を受けても、提案全体を1文で言えるようにしておく。}
+    \tip{2}{5分を必ず守る}
+      {通しで計って4分45秒に収める。1人45〜55秒（230〜270字ほど）が目安。超えたら早口にせず、内容を削る。}
+    \tip{3}{交代まで含めて練習する}
+      {話す順番、立ち位置、スライドを操作する人を決める。「次に、○○について△△が説明します」と言葉でつなぐ。}
+  \\
+  本番 &
+    \tip{4}{最初の30秒で「誰に・何を・なぜ」を伝える}
+      {結論を先に示す。聞き手は、残りの時間を「本当にそうか」と確かめながら聞けるようになる。}
+    \tip{5}{スライドや原稿を読み上げず、聞き手を見て話す}
+      {手元は要点のメモだけにする。語尾まではっきりと、後ろの席に届く声で。話していない人も前を向く。}
+    \tip{6}{「決まったこと」と「迷っていること」を分けて話す}
+      {未完成な点を隠さない。最後に「特に○○について意見をください」と、聞きたいことをこちらから伝える。}
+  \\
+  質疑と\newline 発表後 &
+    \tip{7}{指摘は、まず受け止める}
+      {お礼を言い、言い訳や反論より先に内容を確かめる。答えに詰まったら「持ち帰って検討します」でよい。}
+    \tip{8}{質問と指摘を必ず記録する}
+      {記録する人を決め、誰から何を言われたかを書き残す。発表の直後に全員で読み返し、課題と担当を決める。}
+    \tip{9}{ほかのグループの発表から学ぶ}
+      {よい点を1つ、質問を1つ見つけながら聞く。自分たちの提案に取り入れられることを探す。}
+  \\
+\end{wstab}
+
+% ------------------------------------------------------------
+% 記入欄
+% ------------------------------------------------------------
+\fillsec{1}{役割分担と時間配分}{発表前にグループで決めて記入する（話す順に。5人のグループは5行目まで）}
+\begin{wstabh}{colspec={Q[c,wd=8mm,m] Q[l,wd=34mm,m] X[l,m] Q[c,wd=20mm,m]},row{2-Z}={ht=4.8mm}}
+  順 & 担当者 & 話す内容（スライド） & 目安の秒数 \\
+  1 & & & \\ 2 & & & \\ 3 & & & \\ 4 & & & \\ 5 & & & \\ 6 & & & \\
+\end{wstabh}
+\par\vspace{1.2mm}
+{\sffamily\small スライド操作\fieldline{23mm}{}\enspace 時間を計る\fieldline{23mm}{}\enspace 質疑の記録\fieldline{23mm}{}\hfill 合計\fieldline{11mm}{}秒{\scriptsize（285秒以内）}}\par
+
+\fillsec{2}{自分の担当}{発表前に記入する}
+\twoboxes{自分の担当部分で、いちばん伝えたいこと（1文で）}{この発表で意見をもらいたい点・確かめたい点}{15mm}
+
+\fillsec{3}{発表後のふり返り}{発表が終わったら、その日のうちに記入する}
+\twoboxes{受けた質問・指摘（誰から・何を）}{最終発表までの課題と、自分が次にやること（いつまでに）}{20mm}
+
+\end{document}
