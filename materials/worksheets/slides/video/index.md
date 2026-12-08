@@ -20,7 +20,7 @@ description: 基礎演習Ⅱ 第1回〜第15回のワークシートの解説動
 | [第7回　コンセプト立案](#s07) | 7:32 |
 | [第8回　店舗設計・空間構成](#s08) | 6:30 |
 | [第9回　動線とUXのデザイン](#s09) | 6:36 |
-| [第10回　提案のブラッシュアップ](#s10) | 6:50 |
+| [第10回　提案のブラッシュアップ](#s10) | 5:51 |
 | [第11回　プレゼン資料作成](#s11) | 6:49 |
 | [第12回　最終プレゼン発表会](#s12) | 5:06 |
 | [第13回　プロジェクトの総括](#s13) | 6:31 |
@@ -105,9 +105,9 @@ description: 基礎演習Ⅱ 第1回〜第15回のワークシートの解説動
 
 <video controls preload="none" poster="{{ '/materials/worksheets/slides/video/poster-10.jpg' | relative_url }}" src="{{ '/materials/worksheets/slides/video/worksheet-10.mp4' | relative_url }}">お使いのブラウザは動画の再生に対応していません。</video>
 
-[動画をダウンロード]({{ '/materials/worksheets/slides/video/worksheet-10.mp4' | relative_url }})（MP4、6:50、5MB）　｜　[音声付きスライド（PowerPoint）]({{ '/materials/worksheets/slides/worksheet-10-slides.pptx' | relative_url }})
+[動画をダウンロード]({{ '/materials/worksheets/slides/video/worksheet-10.mp4' | relative_url }})（MP4、5:51、4MB）　｜　[音声付きスライド（PowerPoint）]({{ '/materials/worksheets/slides/worksheet-10-slides.pptx' | relative_url }})
 
-<details class="chapters"><summary>チャプター（スライド8枚）</summary><ol><li><span class="chapters__time">0:00</span>タイトル</li><li><span class="chapters__time">0:30</span>この回のねらいと、ワークシートの流れ</li><li><span class="chapters__time">1:19</span>準備　提案の要点を1枚にまとめる</li><li><span class="chapters__time">2:16</span>ワーク1・2　企業側の視点で批判させ、対応を決める</li><li><span class="chapters__time">3:09</span>ワーク1・2の記入例</li><li><span class="chapters__time">4:06</span>根拠　根拠が示されていない主張を見つける</li><li><span class="chapters__time">5:01</span>中間発表　受けた指摘と、他グループへのコメント</li><li><span class="chapters__time">5:52</span>次回までにと、AI活用記録</li></ol></details>
+<details class="chapters"><summary>チャプター（スライド7枚）</summary><ol><li><span class="chapters__time">0:00</span>タイトル</li><li><span class="chapters__time">0:30</span>この回のねらいと、ワークシートの流れ</li><li><span class="chapters__time">1:17</span>準備　提案の要点を1枚にまとめる</li><li><span class="chapters__time">2:14</span>ワーク1・2　企業側の視点で批判させ、対応を決める</li><li><span class="chapters__time">3:08</span>ワーク1・2の記入例</li><li><span class="chapters__time">4:05</span>根拠　根拠が示されていない主張を見つける</li><li><span class="chapters__time">5:00</span>次回までにと、AI活用記録</li></ol></details>
 
 <h2 id="s11">第11回　プレゼン資料作成</h2>
 

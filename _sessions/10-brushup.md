@@ -5,7 +5,7 @@ phase: 2
 tag: AIによる批判的検証
 summary: 企業のニーズに対し、提案の弱点をAIに指摘させ補強する
 materials:
-  - title: ワークシートの解説　動画（MP4、約7分）
+  - title: ワークシートの解説　動画（MP4、約6分）
     url: /materials/worksheets/slides/video/#s10
     note: ワークシートの各欄の書き方を、記入例とともにスライドとナレーションで説明する
   - title: ワークシートの解説　音声付きスライド（PowerPoint）
