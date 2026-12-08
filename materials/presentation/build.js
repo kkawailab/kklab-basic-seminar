@@ -1,6 +1,6 @@
 // 産学連携プロジェクト　提案発表のスライドテンプレート（発表時間5分）を作る
-//   node build.js                    5つの型のテンプレートを作る（presentation-template-5min-<型>.pptx）
-//   node build.js story compare      指定した型だけ作る（basic・situation・story・conclusion・compare）
+//   node build.js                    5つの型と中間発表用のテンプレートを作る（presentation-template-5min-<型>.pptx）
+//   node build.js story compare      指定した型だけ作る（basic・situation・story・conclusion・compare・interim）
 //   node build.js --examples         作例を作る（examples/presentation-example-<題材>-<型>.pptx）
 //   node build.js --examples family  指定した題材・型の作例だけ作る（題材は examples/<題材>.js）
 //   必要なもの: npm install pptxgenjs。作例の図は examples/make_images.py で先に作っておく
@@ -323,6 +323,9 @@ function patterns(frame, define) {
       ph('body', 'body', X0, TOP, CW, 3.3, { bullet: true, prompt: '本文（箇条書き）' })]));
     define('見出しのみ', WHITE, frame(null, null));
   };
+  // 型が独自のレイアウトを組むときに使う（中間発表用の interim）
+  P.frame = frame;
+  P.define = define;
   return P;
 }
 
@@ -603,6 +606,133 @@ const VARIANTS = {
       { layout: 'まとめ', label: 'まとめ', sec: 15, notes: NOTES.closing, use: 'closing' },
     ],
   },
+
+  // 中間発表：1つの提案を6人で発表する、必要最低限の6枚（1人が1枚を担当）。今後の課題を見つけるために使う
+  interim: {
+    name: '中間発表',
+    idea: '中間発表用の、必要最低限の6枚。6人が1人1枚を担当し、要点→課題と顧客→コンセプト→空間と体験→決まったこと・迷い→意見をもらいたい点の順に話す。',
+    steps: 5,
+    speaker: true,      // 各スライドに「発表者：氏名」の入力枠を置く
+    appendix: false,    // 補足のスライドは入れない
+    examples: false,    // 作例は作らない
+    footer: '産学連携プロジェクト　中間発表',
+    usage: {
+      tips: [
+        ['1人が1枚を担当する', '6人で6枚。各スライドの「発表者」に氏名を入れる'],
+        ['見出しは「文」で書く', '1枚1メッセージ。見出しだけで流れが伝わるように'],
+        ['未完成のままでよい', '決まったことと、迷っていることを分けて見せる'],
+        ['時間を計って、通しで練習する', '交代の時間も含めて計る。ノートに目安の秒数がある'],
+      ],
+      notes: [
+        'このスライドは「非表示スライド」です。スライドショーには出ませんが、印刷やPDFには含まれることがあるので、提出の前に削除してください。',
+        '',
+        '■ このテンプレートについて',
+        '・中間発表は、仕上がりを競う場ではなく、今後の課題を見つけるための場です。未完成のままで構いません。',
+        '・1つの提案を6人で発表します。スライドは6枚で、1人が1枚を担当します。各スライドの「発表者」に氏名を入れます。',
+        '・5人のグループは、1人が2枚（たとえば表紙と「課題と顧客」）を担当します。',
+        '',
+        '■ 入力のしかた',
+        '・灰色の案内文をクリックして、自分たちの内容に置き換えます。入力しなかった枠は、スライドショーにも印刷にも出ません。',
+        '・まだ決まっていないところは、無理に埋めません。4枚目の「まだ迷っていること・足りないこと」に挙げます。',
+        '・文字が枠に収まらないときは自動で小さくなります。小さくなりすぎたら、文字を減らしてください。',
+        '・図や画像は、枠の中央のアイコンをクリックして入れます。手描きの図を撮った写真でも構いません。',
+        '',
+        '■ 時間の目安',
+        '・話す速さは1分あたり約300字。各スライドのノートに、目安の秒数と話すことを書いてあります。',
+        '・目安の合計は4分45秒です。交代の時間も含めて、必ず時間を計って通しで練習します。超えたら早口にせず、話す内容を削ります。',
+        '',
+        '■ 発表前のチェック',
+        '・全員が、提案の全体を一文で言える。',
+        '・交代の言葉（「次に、○○について△△が説明します」）と、スライドを操作する人を決めた。',
+        '・質問と指摘を記録する人を決めた。',
+        '・数字や事例を載せたときは出典を書き、生成画像には「AIによる生成イメージ」と明記した。',
+      ],
+    },
+    layouts(P) {
+      const { frame, define } = P;
+      // 表紙（暗い地）：提案の一言、結論の一文、グループ、発表者
+      define('表紙', INK, [
+        label('産学連携プロジェクト　中間発表', 0.6, 0.6, 5, 0.3, { color: AMBER }),
+        ph('speaker', 'body', 5.8, 0.6, 3.6, 0.3, { size: 12, color: PAPER, align: 'r', anchor: 'ctr', prompt: '発表者：氏名', promptColor: PAPER }),
+        ph('title', 'title', 0.6, 1.2, 8.8, 1.35, { size: 36, bold: true, color: WHITE, anchor: 'b', prompt: '提案を一言で（仮のタイトルでよい）', promptColor: PAPER }),
+        ph('concept', 'body', 0.6, 2.75, 8.8, 0.95, { size: 18, color: PAPER, prompt: '誰に・何を・なぜ（提案の結論を一文で）', promptColor: PAPER }),
+        ph('group', 'body', 0.6, 4.3, 8.8, 0.34, { bold: true, color: WHITE, anchor: 'ctr', prompt: 'グループ名｜メンバー6人の氏名', promptColor: PAPER }),
+        ph('meta', 'body', 0.6, 4.66, 8.8, 0.3, { size: 12, color: PAPER, anchor: 'ctr', prompt: '中間発表｜発表日', promptColor: PAPER }),
+      ], false);
+
+      // 課題と顧客：2つの枠＋出典
+      const issue = frame(1, '課題と顧客');
+      [['issue', '企業の課題', '企業が困っていること、この提案に求めていること', PAPER],
+       ['customer', '対象の顧客', 'どんな人か（ペルソナ）。その人の不安・面倒なこと', TINT]].forEach(([key, t, p, fill], i) => {
+        const x = X0 + i * 4.6;
+        issue.push(box(x, TOP, 4.4, 2.75, fill, { name: '枠 ' + t }));
+        issue.push(label(t, x + 0.2, TOP + 0.14, 4.0, 0.3));
+        issue.push(ph(key, 'body', x + 0.2, TOP + 0.56, 4.0, 2.05, { prompt: p }));
+      });
+      issue.push(ph('source', 'body', X0, 4.5, CW, 0.42, { size: 10, color: INK2, anchor: 'ctr', prompt: '出典：資料名、発行者、年（数字や事例を載せたとき）' }));
+      define('1 課題と顧客', WHITE, issue);
+
+      P.copy3('2 コンセプト', 2, 'コンセプト', { copy: 'キャッチコピー（仮でよい）',
+        cols: [['誰に', 'ペルソナを一言で'], ['何を', '提供する価値・体験'], ['どのように', '空間・接客・しくみ']] });
+      P.imagePoints('3 空間と体験', 3, '空間と体験', { desc: 'ねらいと、お客さまの体験がどう変わるか' });
+
+      // 決まったこと／まだ迷っていること・足りないこと（右を暗い地で強調）
+      const now = frame(4, '決まったこと・迷っていること');
+      [['done', '決まったこと', 'ここまでに固まったこと（3つまで）', false],
+       ['open', 'まだ迷っていること・足りないこと', '決めきれていない点、根拠が足りない点', true]].forEach(([key, t, p, dark], i) => {
+        const x = X0 + i * 4.6;
+        now.push(box(x, TOP, 4.4, 3.3, dark ? INK : PAPER, { name: '枠 ' + t }));
+        now.push(label(t, x + 0.2, TOP + 0.14, 4.0, 0.3, { color: dark ? AMBER : AMBERTEXT }));
+        now.push(ph(key, 'body', x + 0.2, TOP + 0.58, 4.0, 2.58, { bullet: true, color: dark ? WHITE : INK, prompt: p, promptColor: dark ? PAPER : INK2 }));
+      });
+      define('4 決まったこと・迷っていること', WHITE, now);
+
+      // 意見をもらいたい点（3つまで）＋最終発表までにやること
+      const ask = frame(5, '意見をもらいたい点');
+      for (let i = 0; i < 3; i++) {
+        const y = TOP + i * 0.78;
+        ask.push(circle(i + 1, X0, y + 0.13, 0.4));
+        ask.push(box(1.1, y, 8.4, 0.66, PAPER, { name: '枠 意見をもらいたい点' + (i + 1) }));
+        ask.push(ph('ask' + (i + 1), 'body', 1.3, y, 8.0, 0.66, { size: 16, anchor: 'ctr', prompt: '意見をもらいたいこと' + (i + 1) + '（質問の形で、具体的に）' }));
+      }
+      ask.push(box(X0, 4.05, CW, 0.87, TINT, { name: '枠 最終発表までにやること' }));
+      ask.push(label('最終発表までに\nやること', 0.7, 4.05, 1.7, 0.87));
+      ask.push(ph('next', 'body', 2.5, 4.13, 6.8, 0.71, { anchor: 'ctr', prompt: '次に取り組むこと（誰が・いつまでに）' }));
+      define('5 意見をもらいたい点', WHITE, ask);
+    },
+    slides: [
+      { layout: '表紙', label: '提案の要点', sec: 30, notes: [
+        '担当：1人目。',
+        '話すこと：グループ名と、提案の結論を先に言う。「私たちは、（誰に）（何を）提案します。理由は（なぜ）です」。最後に、6人で順に説明することを伝える。',
+        '書き方：タイトルは仮のもので構わない。その下に「誰に・何を・なぜ」を一文で書く。',
+        '交代：「まず、課題と顧客について△△が説明します」とつなぐ。'] },
+      { layout: '1 課題と顧客', label: '1 課題と顧客', sec: 50, notes: [
+        '担当：2人目。',
+        '話すこと：企業から示された課題を自分たちの言葉で言い直し、誰のための提案かを1人の顧客（ペルソナ）で示す。',
+        '書き方：見出しは「〜が課題である」のような文にする。それぞれの枠は2〜3行。数字や事例を載せたら出典を書く。',
+        '交代：「次に、コンセプトについて△△が説明します」とつなぐ。'] },
+      { layout: '2 コンセプト', label: '2 コンセプト', sec: 50, notes: [
+        '担当：3人目。',
+        '話すこと：キャッチコピーを読み上げ、「誰に・何を・どのように」で言い直す。前のスライドの顧客の不安に答える形にする。',
+        '書き方：コピーは仮のもので構わない。AIの案をそのまま使わず、自分たちの言葉に直す。',
+        '交代：「次に、空間と体験について△△が説明します」とつなぐ。'] },
+      { layout: '3 空間と体験', label: '3 空間と体験', sec: 60, notes: [
+        '担当：4人目。',
+        '話すこと：図を指しながら、変えるところを3つまで。それぞれ「何を変えるか」「お客さまの体験がどう変わるか」をセットで話す。',
+        '書き方：図を大きく、文字は少なく。図は途中のもの、手描きを撮った写真でも構わない。生成画像には「AIによる生成イメージ」と明記する。',
+        '交代：「次に、ここまでに決まったことと迷っていることを△△が説明します」とつなぐ。'] },
+      { layout: '4 決まったこと・迷っていること', label: '4 決まったこと・迷い', sec: 50, notes: [
+        '担当：5人目。',
+        '話すこと：ここまでに決まったことを短く確かめ、まだ迷っていること、根拠が足りないことを正直に話す。中間発表でいちばん大事なスライド。',
+        '書き方：未完成な点を隠さない。「決まったこと」は3つまで。「迷っていること」は、何と何で迷っているのかが分かるように書く。',
+        '交代：「最後に、皆さんに意見をもらいたい点を△△がお話しします」とつなぐ。'] },
+      { layout: '5 意見をもらいたい点', label: '5 意見をもらいたい点', sec: 45, notes: [
+        '担当：6人目。',
+        '話すこと：「特に○○について意見をください」と、聞きたいことをこちらから伝える。最終発表までにやることを一言添え、「以上です。ご意見をお願いします」で締める。',
+        '書き方：聞きたいことは3つまで、質問の形で具体的に書く（「どう思いますか」ではなく「AとBのどちらが伝わりますか」）。',
+        'このスライドを映したまま質疑に入る。受けた質問と指摘は、記録する人が必ず書き残す。'] },
+    ],
+  },
 };
 
 // ------------------------------------------------------------
@@ -703,8 +833,10 @@ async function build(id, ex) {
         o.push(box(x, 0.46, 0.14, 0.14, i === n ? AMBER : TINT, { shape: 'ellipse', name: '進行 ' + i }));
       }
     }
+    // 役割分担のある発表（v.speaker）では、進行の丸の左に「発表者：氏名」の入力枠を置く
+    if (v.speaker && n) o.push(ph('speaker', 'body', 5.6, 0.36, 2.6, 0.34, { size: 12, color: INK2, align: 'r', anchor: 'ctr', prompt: '発表者：氏名' }));
     o.push(ph('title', 'title', X0, 0.8, CW, 0.66, { size: 28, bold: true, anchor: 'ctr', prompt: 'この1枚で言いたいことを、1行の文で' }));
-    o.push(label(FOOTER, X0, 5.2, 5, 0.25, { size: 10, bold: false, color: INK2 }));
+    o.push(label(v.footer || FOOTER, X0, 5.2, 5, 0.25, { size: 10, bold: false, color: INK2 }));
     return o;
   }
   const P = patterns(frame, define);
@@ -735,7 +867,8 @@ async function build(id, ex) {
     return s;
   }
   const spoken = [];   // 発表の音声の長さ（目安の秒数と比べる）
-  (ex ? [SEC_TALK, SEC_APPENDIX] : [SEC_USAGE, SEC_TALK, SEC_APPENDIX]).forEach(t => pres.addSection({ title: t }));
+  const hasAppendix = v.appendix !== false;   // 補足（参考・出典、補足）のスライドを入れるか
+  (ex ? [SEC_TALK, SEC_APPENDIX] : [SEC_USAGE, SEC_TALK, SEC_APPENDIX]).filter(t => hasAppendix || t !== SEC_APPENDIX).forEach(t => pres.addSection({ title: t }));
   const total = v.slides.reduce((a, s) => a + s.sec, 0);
   if (total > TOTAL) throw new Error(`${id}: 目安の合計が ${total} 秒で、${TOTAL} 秒を超えている`);
 
@@ -745,7 +878,7 @@ async function build(id, ex) {
   const s = add('見出しのみ', SEC_USAGE, {
     hidden: true,
     texts: { title: `このテンプレートの使い方（${v.name}）` },
-    notes: [
+    notes: (v.usage && v.usage.notes) || [
       'このスライドは「非表示スライド」です。スライドショーには出ませんが、印刷やPDFには含まれることがあるので、提出の前に削除してください。',
       '',
       '■ 入力のしかた',
@@ -779,11 +912,11 @@ async function build(id, ex) {
   s.addText('', { shape: 'roundRect', rectRadius: RADIUS, x: X0, y: TOP, w: 4.8, h: 1.05, fill: { color: TINT }, objectName: '枠 この型の流れ' });
   T('この型の流れ', { x: 0.68, y: TOP + 0.08, w: 4.44, h: 0.26, fontSize: 11, bold: true, color: AMBERTEXT, objectName: '見出し この型の流れ' });
   T(v.idea, { x: 0.68, y: TOP + 0.35, w: 4.44, h: 0.64, fontSize: 12, valign: 'top', objectName: 'この型の流れ' });
-  [['見出しは「文」で書く', '1枚1メッセージ。見出しだけで流れが伝わるように'],
+  ((v.usage && v.usage.tips) || [['見出しは「文」で書く', '1枚1メッセージ。見出しだけで流れが伝わるように'],
    ['灰色の案内文を置き換える', '入力しない枠は表示されない。図は枠のアイコンから'],
    ['出典と「AIによる生成イメージ」を書く', '数字・事例・画像。出典は「参考・出典」にまとめる'],
    ['時間を計って、通しで練習する', '5分は約1,500字。ノートに目安の秒数がある'],
-  ].forEach(([head, desc], i) => {
+  ]).forEach(([head, desc], i) => {
     const y = TOP + 1.2 + i * 0.53;
     s.addText(String(i + 1), { shape: 'ellipse', x: X0, y: y + 0.06, w: 0.36, h: 0.36, fill: { color: AMBER }, fontSize: 12, bold: true, color: INK, align: 'center', valign: 'middle', margin: 0, objectName: '番号 ' + (i + 1) });
     T(head, { x: 1.02, y, w: 4.28, h: 0.26, fontSize: 14, bold: true, objectName: '手順 ' + (i + 1) });
@@ -807,6 +940,7 @@ async function build(id, ex) {
     notes: [`【目安 ${x.sec}秒｜原稿 約${Math.round(x.sec * 5 / 10) * 10}字】`].concat(x.notes), use: x.use, texts: x.texts, sec: x.sec,
   }));
   // 補足
+  if (hasAppendix) {
   add('参考・出典', SEC_APPENDIX, {
     texts: { title: '参考・出典' },
     notes: ['発表の5分には含めません。質疑で根拠を聞かれたときに見せます。',
@@ -820,6 +954,7 @@ async function build(id, ex) {
       '使わなければ削除してください。増やすときは［ホーム］→［新しいスライド］から「補足」のレイアウトを選びます。'],
     use: 'appendix',
   });
+  }
 
   await pres.writeFile({ fileName: file });
   await finish(file, LAYOUTS, SLIDES, ex);
@@ -999,6 +1134,6 @@ async function finish(file, LAYOUTS, SLIDES, ex) {
     const ex = Object.assign({ id: topic }, require(path.join(dir, topic + '.js')), { audio: loadAudio(topic) });
     if (!ex.audio) console.log(`${topic}: 音声がないので、音声なしで組む（python3 examples/make_audio.py で作る）`);
     // 題材が types を持つときは、その型だけを作る（examples/student.js は場面起点型と物語型だけ）
-    for (const id of ids.filter(x => !ex.types || ex.types.includes(x))) await build(id, ex);
+    for (const id of ids.filter(x => VARIANTS[x].examples !== false && (!ex.types || ex.types.includes(x)))) await build(id, ex);
   }
 })();

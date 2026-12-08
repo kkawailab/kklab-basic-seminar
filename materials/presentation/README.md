@@ -27,6 +27,19 @@
 - 各スライドの**ノート**に、目安の秒数、原稿の字数（1秒5字）、話すこと、書き方、評価の観点を書いてある
 - ［ホーム］→［新しいスライド］から同じレイアウトを追加できる。色とフォントはテーマで指定してあるので、［デザイン］→［バリエーション］から一括で変えられる
 
+## 中間発表用のテンプレート
+
+| ファイル | 流れ（発表のスライド） | 向いている場面 |
+|---|---|---|
+| `presentation-template-5min-interim.pptx` | 提案の要点（表紙） → 課題と顧客 → コンセプト → 空間と体験 → 決まったこと・迷っていること → 意見をもらいたい点 | 中間発表。1つの提案を6人で発表し、今後の課題を見つける |
+
+中間発表（5分）のための、必要最低限の6枚です。最終発表の5つの型とは、次の点が違います。
+
+- **1人が1枚を担当する**：発表のスライドは6枚で、6人が1枚ずつ話す。どのスライドにも「発表者：氏名」の入力枠がある。5人のグループは、1人が2枚（たとえば表紙と「課題と顧客」）を担当する
+- **未完成のまま出す前提**：5枚目で「決まったこと」と「まだ迷っていること・足りないこと」を分けて見せ、6枚目で「意見をもらいたい点」（3つまで）と「最終発表までにやること」を伝える。効果・実現の道筋、AI活用、まとめ、補足（参考・出典）のスライドは入れていない
+- **目安の秒数**：30秒＋50秒＋50秒＋60秒＋50秒＋45秒＝4分45秒（予備15秒）。配布資料「中間発表の心得」（`../presentation-tips/`）の時間の目安と合わせてある
+- 各スライドのノートに、担当（何人目か）、話すこと、書き方、次の人への交代の言葉を書いてある。作例はない
+
 ## 作例（`examples/`）
 
 テーマ「2050年のカーディーラーの新店舗」で、型に内容を入れた作例です。題材は3つあり、ファミリー層と高齢者層は5つの型すべて、大学生は場面起点型と物語型の2つを作ってあります（全部で12本）。企業名、数値、調査はすべて架空で、表紙と出典のスライドにその旨を書いてあります。図（ゾーニング図、場面のイラスト）は `make_images.py` で描いたものです。
@@ -71,8 +84,8 @@
 ```sh
 cd materials/presentation
 npm install pptxgenjs                  # 初回のみ
-node build.js                          # テンプレート5つ
-node build.js story                    # 型を指定（basic・situation・story・conclusion・compare）
+node build.js                          # テンプレート（5つの型と、中間発表用）
+node build.js story                    # 型を指定（basic・situation・story・conclusion・compare・interim）
 
 pip install Pillow                     # 初回のみ。フォントは Noto Sans CJK JP（fonts-noto-cjk）
 python3 examples/make_images.py        # 作例の図と、音声のボタンの絵
@@ -85,6 +98,7 @@ node build.js --examples senior story  # 題材と型を指定
 ```
 
 - **案内文や章の名前を変える**：`build.js` の `VARIANTS` の `layouts`（章の名前、案内文）と `slides`（時間配分、ノート）を直す。目安の秒数の合計が300秒を超えるとエラーになる
+- **中間発表用を直す**：`VARIANTS` の `interim`。この型だけ、`speaker`（各スライドに発表者の入力枠を置く）、`appendix: false`（補足のスライドを入れない）、`examples: false`（作例を作らない）、`footer`、`usage`（使い方のスライドの手順とノート）を指定している。表紙と3つのレイアウト（課題と顧客、決まったこと・迷っていること、意見をもらいたい点）は、`layouts` の中で直接組んでいる
 - **型を増やす**：`VARIANTS` に項目を足す。レイアウトは `patterns()` の部品（`rowsStat`・`persona`・`sceneRows`・`copy3`・`imagePoints`・`flow4`・`effectPlan`・`cols4`・`statement`・`alternatives`・`storyboard3`・`compare3`）を組み合わせる
 - **作例の題材を増やす**：`examples/<題材>.js` を作り（`family.js` を写して書き換える）、図を `examples/images/<題材>/` に置く（`make_images.py` に題材の関数を足す）。`content` のキーは、`build.js` の各スライドの `use` に対応する。一部の型だけを作るときは `types: ['situation', 'story']` のように書き、その型で使うキーだけを用意する（`student.js` を参照）。音声を入れるときは、`examples/narration/<題材>.json` に原稿を書く
 - **作例の音声の原稿を直す**：`examples/narration/<題材>.json` を直し、`make_audio.py`、`build.js --examples` の順に実行する。キーは `content` と同じ。型によって話し出しを変えるときは `"型:キー"`（例 `"conclusion:persona"`）を足すと、その型ではそちらが使われる。発表の音声がスライドの目安の秒数を超えると `build.js` が知らせ、合計が5分を超えるとエラーになる。読み間違いは、`make_audio.py` の `READ`（読み替え）に足して直す
