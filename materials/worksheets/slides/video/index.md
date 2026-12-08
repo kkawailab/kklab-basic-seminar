@@ -115,7 +115,7 @@ description: 基礎演習Ⅱ 第1回〜第15回のワークシートの解説動
 
 [動画をダウンロード]({{ '/materials/worksheets/slides/video/worksheet-11.mp4' | relative_url }})（MP4、6:49、5MB）　｜　[音声付きスライド（PowerPoint）]({{ '/materials/worksheets/slides/worksheet-11-slides.pptx' | relative_url }})
 
-<details class="chapters"><summary>チャプター（スライド8枚）</summary><ol><li><span class="chapters__time">0:00</span>タイトル</li><li><span class="chapters__time">0:31</span>この回のねらいと、ワークシートの流れ</li><li><span class="chapters__time">1:18</span>ワーク1　構成案と、各スライドのメッセージ</li><li><span class="chapters__time">2:17</span>ワーク1の記入例</li><li><span class="chapters__time">3:17</span>ワーク3　キャッチコピー</li><li><span class="chapters__time">4:11</span>AI活用スライドの下書き</li><li><span class="chapters__time">5:06</span>リハーサルと、次回までに</li><li><span class="chapters__time">5:55</span>AI活用記録（この回の分）</li></ol></details>
+<details class="chapters"><summary>チャプター（スライド8枚）</summary><ol><li><span class="chapters__time">0:00</span>タイトル</li><li><span class="chapters__time">0:31</span>この回のねらいと、ワークシートの流れ</li><li><span class="chapters__time">1:18</span>ワーク1　構成案と、各スライドのメッセージ</li><li><span class="chapters__time">2:17</span>ワーク1の記入例</li><li><span class="chapters__time">3:17</span>ワーク3　キャッチコピー</li><li><span class="chapters__time">4:11</span>AI活用スライドの下書き</li><li><span class="chapters__time">5:06</span>中間発表と、次回までに</li><li><span class="chapters__time">5:56</span>AI活用記録（この回の分）</li></ol></details>
 
 <h2 id="s12">第12回　最終プレゼン発表会</h2>
 
