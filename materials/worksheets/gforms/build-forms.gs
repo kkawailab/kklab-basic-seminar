@@ -1902,26 +1902,6 @@ var FORMS = [
     ]
    },
    {
-    "title": "中間発表　各グループ5分。受けた指摘と、他グループへのコメント",
-    "desc": "",
-    "items": [
-     {
-      "title": "自分たちが受けた質問・指摘／対応方針",
-      "kind": "long",
-      "help": "1件につき1行、この順に書く",
-      "choices": [],
-      "required": false
-     },
-     {
-      "title": "他グループへのコメント（グループ名と内容）",
-      "kind": "long",
-      "help": "",
-      "choices": [],
-      "required": false
-     }
-    ]
-   },
-   {
     "title": "次回までに",
     "desc": "",
     "items": [
