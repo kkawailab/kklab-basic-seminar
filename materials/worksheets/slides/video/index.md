@@ -21,11 +21,11 @@ description: 基礎演習Ⅱ 第1回〜第15回のワークシートの解説動
 | [第8回　店舗設計・空間構成](#s08) | 6:30 |
 | [第9回　動線とUXのデザイン](#s09) | 6:36 |
 | [第10回　提案のブラッシュアップ](#s10) | 5:51 |
-| [第11回　プレゼン資料作成](#s11) | 6:49 |
-| [第12回　最終プレゼン発表会](#s12) | 5:06 |
-| [第13回　プロジェクトの総括](#s13) | 6:31 |
+| [第11回　プレゼン資料作成](#s11) | 6:56 |
+| [第12回　プレゼンの最終調整（練習）](#s12) | 6:49 |
+| [第13回　最終発表会](#s13) | 10:28 |
 | [第14回　キャリア講習 1](#s14) | 3:37 |
-| [第15回　キャリア講習 2](#s15) | 3:24 |
+| [第15回　キャリア講習 2](#s15) | 3:28 |
 
 </div>
 
@@ -113,25 +113,25 @@ description: 基礎演習Ⅱ 第1回〜第15回のワークシートの解説動
 
 <video controls preload="none" poster="{{ '/materials/worksheets/slides/video/poster-11.jpg' | relative_url }}" src="{{ '/materials/worksheets/slides/video/worksheet-11.mp4' | relative_url }}">お使いのブラウザは動画の再生に対応していません。</video>
 
-[動画をダウンロード]({{ '/materials/worksheets/slides/video/worksheet-11.mp4' | relative_url }})（MP4、6:49、5MB）　｜　[音声付きスライド（PowerPoint）]({{ '/materials/worksheets/slides/worksheet-11-slides.pptx' | relative_url }})
+[動画をダウンロード]({{ '/materials/worksheets/slides/video/worksheet-11.mp4' | relative_url }})（MP4、6:56、5MB）　｜　[音声付きスライド（PowerPoint）]({{ '/materials/worksheets/slides/worksheet-11-slides.pptx' | relative_url }})
 
 <details class="chapters"><summary>チャプター（スライド8枚）</summary><ol><li><span class="chapters__time">0:00</span>タイトル</li><li><span class="chapters__time">0:31</span>この回のねらいと、ワークシートの流れ</li><li><span class="chapters__time">1:18</span>ワーク1　構成案と、各スライドのメッセージ</li><li><span class="chapters__time">2:17</span>ワーク1の記入例</li><li><span class="chapters__time">3:17</span>ワーク3　キャッチコピー</li><li><span class="chapters__time">4:11</span>AI活用スライドの下書き</li><li><span class="chapters__time">5:06</span>中間発表と、次回までに</li><li><span class="chapters__time">5:56</span>AI活用記録（この回の分）</li></ol></details>
 
-<h2 id="s12">第12回　最終プレゼン発表会</h2>
+<h2 id="s12">第12回　プレゼンの最終調整（練習）</h2>
 
 <video controls preload="none" poster="{{ '/materials/worksheets/slides/video/poster-12.jpg' | relative_url }}" src="{{ '/materials/worksheets/slides/video/worksheet-12.mp4' | relative_url }}">お使いのブラウザは動画の再生に対応していません。</video>
 
-[動画をダウンロード]({{ '/materials/worksheets/slides/video/worksheet-12.mp4' | relative_url }})（MP4、5:06、4MB）　｜　[音声付きスライド（PowerPoint）]({{ '/materials/worksheets/slides/worksheet-12-slides.pptx' | relative_url }})
+[動画をダウンロード]({{ '/materials/worksheets/slides/video/worksheet-12.mp4' | relative_url }})（MP4、6:49、5MB）　｜　[音声付きスライド（PowerPoint）]({{ '/materials/worksheets/slides/worksheet-12-slides.pptx' | relative_url }})
 
-<details class="chapters"><summary>チャプター（スライド6枚）</summary><ol><li><span class="chapters__time">0:00</span>タイトル</li><li><span class="chapters__time">0:33</span>この回のねらいと、ワークシートの流れ</li><li><span class="chapters__time">1:16</span>発表前のチェックと、想定質問</li><li><span class="chapters__time">2:15</span>確認　発表で見られること</li><li><span class="chapters__time">3:14</span>当日　他グループの発表メモと講評</li><li><span class="chapters__time">4:07</span>振り返りと、提出物（後半）</li></ol></details>
+<details class="chapters"><summary>チャプター（スライド8枚）</summary><ol><li><span class="chapters__time">0:00</span>タイトル</li><li><span class="chapters__time">0:28</span>この回のねらいと、ワークシートの流れ</li><li><span class="chapters__time">1:23</span>確認　中間発表で挙げた課題と対応</li><li><span class="chapters__time">2:12</span>練習1　グループ内の通し練習</li><li><span class="chapters__time">3:05</span>練習で確かめること</li><li><span class="chapters__time">3:56</span>練習2　他のグループの前で発表する</li><li><span class="chapters__time">4:54</span>準備　想定質問と答え</li><li><span class="chapters__time">5:49</span>次回までに、AI活用記録</li></ol></details>
 
-<h2 id="s13">第13回　プロジェクトの総括</h2>
+<h2 id="s13">第13回　最終発表会</h2>
 
 <video controls preload="none" poster="{{ '/materials/worksheets/slides/video/poster-13.jpg' | relative_url }}" src="{{ '/materials/worksheets/slides/video/worksheet-13.mp4' | relative_url }}">お使いのブラウザは動画の再生に対応していません。</video>
 
-[動画をダウンロード]({{ '/materials/worksheets/slides/video/worksheet-13.mp4' | relative_url }})（MP4、6:31、5MB）　｜　[音声付きスライド（PowerPoint）]({{ '/materials/worksheets/slides/worksheet-13-slides.pptx' | relative_url }})
+[動画をダウンロード]({{ '/materials/worksheets/slides/video/worksheet-13.mp4' | relative_url }})（MP4、10:28、8MB）　｜　[音声付きスライド（PowerPoint）]({{ '/materials/worksheets/slides/worksheet-13-slides.pptx' | relative_url }})
 
-<details class="chapters"><summary>チャプター（スライド8枚）</summary><ol><li><span class="chapters__time">0:00</span>タイトル</li><li><span class="chapters__time">0:29</span>この回のねらいと、ワークシートの流れ</li><li><span class="chapters__time">1:12</span>個人ワーク1　印象に残った場面を3つ選ぶ</li><li><span class="chapters__time">2:05</span>個人ワーク2　AIが担ったこと、自分が担ったこと</li><li><span class="chapters__time">2:54</span>振り返りの問い</li><li><span class="chapters__time">3:48</span>プロンプト例と、共有・討論</li><li><span class="chapters__time">4:40</span>定義　人間ならではの役割</li><li><span class="chapters__time">5:34</span>提出物　振り返りレポート</li></ol></details>
+<details class="chapters"><summary>チャプター（スライド12枚）</summary><ol><li><span class="chapters__time">0:00</span>タイトル</li><li><span class="chapters__time">0:38</span>この回のねらいと、ワークシートの流れ</li><li><span class="chapters__time">1:31</span>発表前のチェック</li><li><span class="chapters__time">2:16</span>確認　発表で見られること</li><li><span class="chapters__time">3:15</span>当日　他グループの発表メモと講評</li><li><span class="chapters__time">4:08</span>発表を終えて、提出物（後半）</li><li><span class="chapters__time">5:02</span>振り返り1　印象に残った場面を3つ選ぶ</li><li><span class="chapters__time">6:08</span>振り返り2　AIが担ったこと、自分が担ったこと</li><li><span class="chapters__time">6:57</span>振り返りの問い</li><li><span class="chapters__time">7:51</span>プロンプト例　自分の記録を分析させる</li><li><span class="chapters__time">8:37</span>定義　人間ならではの役割</li><li><span class="chapters__time">9:31</span>提出物　振り返りレポート</li></ol></details>
 
 <h2 id="s14">第14回　キャリア講習 1</h2>
 
@@ -145,6 +145,6 @@ description: 基礎演習Ⅱ 第1回〜第15回のワークシートの解説動
 
 <video controls preload="none" poster="{{ '/materials/worksheets/slides/video/poster-15.jpg' | relative_url }}" src="{{ '/materials/worksheets/slides/video/worksheet-15.mp4' | relative_url }}">お使いのブラウザは動画の再生に対応していません。</video>
 
-[動画をダウンロード]({{ '/materials/worksheets/slides/video/worksheet-15.mp4' | relative_url }})（MP4、3:24、2MB）　｜　[音声付きスライド（PowerPoint）]({{ '/materials/worksheets/slides/worksheet-15-slides.pptx' | relative_url }})
+[動画をダウンロード]({{ '/materials/worksheets/slides/video/worksheet-15.mp4' | relative_url }})（MP4、3:28、2MB）　｜　[音声付きスライド（PowerPoint）]({{ '/materials/worksheets/slides/worksheet-15-slides.pptx' | relative_url }})
 
 <details class="chapters"><summary>チャプター（スライド5枚）</summary><ol><li><span class="chapters__time">0:00</span>タイトル</li><li><span class="chapters__time">0:30</span>この回について、ワークシートの流れ</li><li><span class="chapters__time">1:08</span>メモ　講習の内容</li><li><span class="chapters__time">1:53</span>整理　学んだこと3つ</li><li><span class="chapters__time">2:38</span>行動　これから半年で取り組むこと</li></ol></details>

@@ -5,7 +5,7 @@ phase: 2
 tag:
 summary: 企業担当者への提案。AIをどう活用し、自身の思考をどう反映させたかも報告する。発表のあとに、プロジェクト全体を振り返る
 materials:
-  - title: ワークシートの解説　動画（MP4、約7分）
+  - title: ワークシートの解説　動画（MP4、約10分）
     url: /materials/worksheets/slides/video/#s13
     note: ワークシートの各欄の書き方を、記入例とともにスライドとナレーションで説明する
   - title: ワークシートの解説　音声付きスライド（PowerPoint）
@@ -13,7 +13,7 @@ materials:
     note: スライドショーを開始すると音声が自動で流れ、次のスライドへ進む
   - title: グループ活動記録シート（PDF、12ページ）
     url: /materials/group-log/group-log.pdf
-    note: 第6〜12回のグループの話し合いごとに、出欠、成果、自分の役割、気づきを個人で記録する。第13回で全体を振り返る
+    note: 第6〜13回のグループの話し合いごとに、出欠、成果、自分の役割、気づきを個人で記録する。第13回の最終発表会のあとに全体を振り返る
   - title: グループ活動記録シート（Word）
     url: /materials/group-log/group-log.docx
     note: PDF 版と同じ内容。Word に直接入力して提出する

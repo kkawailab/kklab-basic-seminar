@@ -44,10 +44,12 @@ AUDIO_BITRATE = '64k'
 FONT_FILES = {
     False: ['/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',
             '/usr/share/fonts/opentype/noto/NotoSansCJKjp-Regular.otf',
-            '/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc'],
+            '/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc',
+            '/usr/share/fonts/chromeos/notocjk/NotoSansCJK-Regular.ttc'],
     True: ['/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',
            '/usr/share/fonts/opentype/noto/NotoSansCJKjp-Bold.otf',
-           '/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc'],
+           '/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc',
+           '/usr/share/fonts/chromeos/notocjk/NotoSansCJK-Bold.ttc'],
 }
 INK, WHITE = '#1D2330', '#FFFFFF'
 
